@@ -2,7 +2,7 @@ buildscript {
     if (project == rootProject) {
         repositories {
             google()
-            jcenter()
+            mavenCentral()
         }
 
         dependencies {
@@ -33,7 +33,7 @@ android {
             minifyEnabled false
         }
     }
-    lintOptions {
+    lint {
         disable 'GradleCompatible'
     }
     compileOptions {
@@ -43,19 +43,13 @@ android {
 }
 
 repositories {
-    mavenLocal()
-    maven {
-        // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
-        url("$rootDir/../node_modules/react-native/android")
-    }
     google()
-    jcenter()
     mavenCentral()
 }
 
 dependencies {
     //noinspection GradleDynamicVersion
-    implementation "com.facebook.react:react-native:+"  // From node_modules
+    implementation "com.facebook.react:react-android"  // Version set by the React Native Gradle plugin
     implementation 'com.google.android.gms:play-services-mlkit-text-recognition:16.3.0'
 
 }
